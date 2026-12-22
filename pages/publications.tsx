@@ -12,6 +12,10 @@ type Publication = {
   authors?: string;
   journal: string;
   impactFactor?: string;
+  // CORE ranking, the conference counterpart to a journal impact factor.
+  rank?: string;
+  // Set while a paper is accepted but not yet published.
+  status?: string;
   year: string;
 };
 
@@ -24,7 +28,17 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
   return { props: { publications: data.publications as Publication[] } };
 };
 
-function VenueBadge({ venue, impactFactor }: { venue: string; impactFactor?: string }) {
+function VenueBadge({
+  venue,
+  impactFactor,
+  rank,
+}: {
+  venue: string;
+  impactFactor?: string;
+  rank?: string;
+}) {
+  const markClass =
+    "self-stretch text-center text-[11px] font-bold text-teal-800 dark:text-teal-200 bg-teal-100 dark:bg-teal-900 border border-teal-300 dark:border-teal-700 rounded px-1.5 py-0.5 leading-tight whitespace-nowrap";
   return (
     <div className="shrink-0 flex flex-col items-center gap-1">
       <span className="bg-teal-600 dark:bg-teal-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-md tracking-wide">
@@ -32,10 +46,15 @@ function VenueBadge({ venue, impactFactor }: { venue: string; impactFactor?: str
       </span>
       {impactFactor && (
         <span
-          className="self-stretch text-center text-[11px] font-bold text-teal-800 dark:text-teal-200 bg-teal-100 dark:bg-teal-900 border border-teal-300 dark:border-teal-700 rounded px-1.5 py-0.5 leading-tight whitespace-nowrap"
+          className={markClass}
           title={`Journal impact factor: ${impactFactor}`}
         >
           IF {impactFactor}
+        </span>
+      )}
+      {rank && (
+        <span className={markClass} title={`Conference ranking: ${rank}`}>
+          {rank}
         </span>
       )}
     </div>
@@ -65,7 +84,11 @@ export default function Publications({ publications }: Props) {
       "@type": "ScholarlyArticle",
       name: pub.title,
       isPartOf: { "@type": "Periodical", name: pub.journal },
-      datePublished: pub.year,
+      // An accepted paper has no publication date yet, so state the status
+      // rather than assert a date that has not happened.
+      ...(pub.status
+        ? { creativeWorkStatus: pub.status }
+        : { datePublished: pub.year }),
       author: {
         "@type": "Person",
         name: PERSON.name,
@@ -130,7 +153,7 @@ export default function Publications({ publications }: Props) {
                       className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-4 hover:shadow-sm hover:border-stone-300 dark:hover:border-stone-700 transition-all"
                     >
                       <div className="flex flex-wrap items-start gap-2.5">
-                        <VenueBadge venue={pub.venue} impactFactor={pub.impactFactor} />
+                        <VenueBadge venue={pub.venue} impactFactor={pub.impactFactor} rank={pub.rank} />
                         <div className="flex-1 min-w-0">
                           <p className="text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-100 leading-snug">
                             {pub.title}
@@ -139,6 +162,11 @@ export default function Publications({ publications }: Props) {
                             <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 italic">{pub.authors}</p>
                           )}
                           <p className="text-sm text-stone-400 dark:text-stone-500 mt-0.5">{pub.journal}</p>
+                          {pub.status && (
+                            <p className="mt-2 inline-block text-[10px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 rounded-full px-2.5 py-0.5 tracking-wide uppercase">
+                              {pub.status}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </div>

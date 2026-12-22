@@ -1,6 +1,24 @@
 ---
 publications:
 
+- venue: IEEE TCCN
+  title: "Adversarial Graph Intelligence for Secure and Robust DDoS Mitigation"
+  authors: "MA Hossain, MHK Rime, Y Sarker, N Ansari"
+  journal: "IEEE Transactions on Cognitive Communications and Networking"
+  impactFactor: "8.0"
+  status: "Accepted"
+  year: "2027"
+  date: "Dec 2026"
+
+- venue: ICLR
+  title: "Does Node-Level Out-of-Distribution Detection Need Stochastic Uncertainty?"
+  authors: "Y Sarker, MHK Rime, SR Fahim, MM Rahman, MA Hossain"
+  journal: "The Fifteenth International Conference on Learning Representations (ICLR 2027), California, USA"
+  rank: "CORE A*"
+  status: "Accepted (Main track)"
+  year: "2027"
+  date: "Dec 2026"
+
 - venue: IEEE TNSE
   title: "Multi-Critic Reinforcement Learning for Frame and Tick-Rate Aware Satellite-Ground Integrated Heterogeneous Edge Networks"
   authors: "W Liu, MA Hossain, N Ansari"
