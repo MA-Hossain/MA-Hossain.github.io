@@ -2,7 +2,7 @@
 publications:
 
 - venue: IEEE TCCN
-  title: "Adversarial Graph Intelligence for Secure and Robust DDoS Mitigation"
+  title: "Cognitive Graph Intelligence for Adaptive and Robust DDoS Attack Detection in Next Generation Networks"
   authors: "MA Hossain, MHK Rime, Y Sarker, N Ansari"
   journal: "IEEE Transactions on Cognitive Communications and Networking"
   impactFactor: "8.0"
