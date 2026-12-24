@@ -157,15 +157,11 @@ export default function Home({ publications }: Props) {
                 Department of Engineering Technology · Middle Tennessee State University
               </p>
               <p className="text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl mb-6 text-[15px]">
-                Dr. Mohammad Arif Hossain is an Assistant Professor in the 
-                Department of Engineering Technology at Middle Tennessee State 
-                University, where he directs the {PERSON.labName}. His research 
-                focuses on distributed edge intelligence, agentic LLM security, 
-                quantum-assisted machine learning, and AI-native next-generation networks. 
-                He has published in top-tier venues, including IEEE Transactions on Cloud 
-                Computing and IEEE Transactions on Cognitive Communications and Networking. 
-                He serves as a Program Committee member (e.g., AAAI) and reviewer for top AI 
-                and networking venues. He is an IEEE Senior Member.
+                Dr. Mohammad Arif Hossain is an Assistant Professor in the Department of Engineering Technology at Middle Tennessee State University, where he directs the {PERSON.labName}. His research lies at the intersection of artificial intelligence, cybersecurity, autonomous systems, and emerging computing and networking technologies, with a particular emphasis on Agentic AI, Trustworthy AI, Large Language Model (LLM) Security, Autonomous Unmanned Aerial Vehicles (UAVs), Quantum Computing, Distributed Edge Intelligence, and AI-native Next-Generation Networks.
+
+                His research has been published or accepted in prestigious international conferences and leading IEEE Transactions, including the International Conference on Learning Representations (ICLR 2027, Main Track), IEEE Transactions on Cloud Computing (TCC), IEEE Transactions on Cognitive Communications and Networking (TCCN), IEEE Transactions on Network Science and Engineering (TNSE), IEEE Transactions on Network and Service Management (TNSM), and IEEE Transactions on Green Communications and Networking (TGCN).
+
+                He actively contributes to the research community as a Program Committee member of leading AI conferences, including AAAI, and as a reviewer for premier journals and conferences in artificial intelligence, cybersecurity, and networking. He is a Senior Member of IEEE.
               </p>
 
               {/* Education */}
